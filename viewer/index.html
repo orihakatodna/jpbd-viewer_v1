@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>基礎日本語学習辞典 (日本語-ベンガル語)</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #666;
+    --accent: #8b1a1a;
+    --bn: #1e3a5f;
+    --line: #e3ddd2;
+    --hl: #fff3b0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans Bengali", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  header {
+    background: var(--accent);
+    color: #fff8e7;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  header .sub { font-size: 12px; opacity: .85; }
+  .search {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search input {
+    flex: 1;
+    min-width: 180px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+  .search select, .search button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    background: #fff8e7;
+    color: var(--ink);
+  }
+  main {
+    max-width: 920px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+  .stats {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .entry {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  }
+  .entry-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .romaji {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    font-style: italic;
+  }
+  .kanji { font-size: 20px; font-weight: 600; }
+  .entry-head .kana { font-size: 15px; color: var(--muted); display: inline; }
+  .pos {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: var(--line);
+    border-radius: 10px;
+    color: #444;
+  }
+  .page {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .sense {
+    margin: 12px 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--line);
+  }
+  .sense-num {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .context-ja {
+    display: inline;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .meaning-bn {
+    font-size: 17px;
+    color: var(--bn);
+    margin: 6px 0 10px;
+    font-weight: 600;
+  }
+  .phrase, .example {
+    margin: 4px 0;
+    padding: 6px 10px;
+    background: #fbf7ec;
+    border-radius: 4px;
+  }
+  .example .ja { font-size: 15px; }
+  .example .romaji-line {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .example .bn-line, .phrase .bn-line {
+    font-size: 14px;
+    color: var(--bn);
+    margin-top: 4px;
+  }
+  .phrase .ja { font-size: 14px; }
+  .phrase .romaji-line { font-size: 12px; color: var(--muted); font-style: italic; }
+  .note {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f0ece1;
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .note-bn { color: var(--bn); margin-top: 4px; }
+  .refs {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .refs span { margin-right: 12px; }
+  .refs a { color: var(--accent); text-decoration: none; cursor: pointer; }
+  .refs a:hover { text-decoration: underline; }
+  mark { background: var(--hl); padding: 0 2px; }
+  .confidence-medium::after {
+    content: "校正要";
+    background: #ffd966;
+    color: #5a3a00;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    margin-left: 6px;
+  }
+  .confidence-low::after {
+    content: "要再撮影";
+    background: #f4a3a3;
+    color: #5a0000;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 8px;
+    margin-left: 6px;
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px;
+  }
+  .help-btn {
+    background: #fff8e7; color: var(--ink);
+    border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 14px;
+  }
+  .mode-toggle { margin-top: 10px; display: flex; gap: 0; }
+  .mode-btn {
+    background: rgba(255,255,255,.12); color: #fff8e7;
+    border: 1px solid rgba(255,255,255,.35); padding: 6px 18px;
+    font-size: 14px; cursor: pointer; font-weight: 600;
+  }
+  .mode-btn:first-child { border-radius: 6px 0 0 6px; border-right: none; }
+  .mode-btn:last-child { border-radius: 0 6px 6px 0; }
+  .mode-btn.active { background: #fff8e7; color: var(--accent); }
+  /* 語例索引モードでは辞書専用コントロールを隠す */
+  body.index-mode #filter,
+  body.index-mode #study-mode,
+  body.index-mode #progress-filter,
+  body.index-mode #quiz-launch,
+  body.index-mode #shuffle,
+  body.index-mode #alpha-index { display: none; }
+  .idx-entry { padding: 12px 18px; margin-bottom: 10px; }
+  .idx-entry .meaning-bn { color: var(--bn); font-size: 17px; margin: 2px 0 0; }
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 100;
+  }
+  .modal-bg.open { display: flex; align-items: flex-start; justify-content: center; padding: 30px 16px; overflow-y: auto; }
+  .modal {
+    background: #fffaf0; border-radius: 10px; max-width: 880px; width: 100%;
+    padding: 24px 28px 32px; box-shadow: 0 6px 24px rgba(0,0,0,.3);
+  }
+  .modal h2 {
+    margin: 0 0 6px; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 6px;
+  }
+  .modal h3 { margin: 18px 0 6px; color: var(--accent); font-size: 15px; }
+  .modal table { border-collapse: collapse; width: 100%; margin: 6px 0 14px; font-size: 13px; }
+  .modal th, .modal td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
+  .modal th { background: var(--line); }
+  .modal .symbol { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 600; font-size: 15px; text-align: center; min-width: 40px; }
+  .modal-close {
+    float: right; background: var(--accent); color: #fff; border: none;
+    width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1;
+  }
+  .annot-rm, .annot-f, .annot-kin {
+    display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px;
+    background: #d4e3f1; color: #1e3a5f; margin: 0 2px; vertical-align: middle;
+    cursor: help;
+  }
+  .annot-rm { background: #f3d9d9; color: #5a1a1a; }
+  .bn-kana {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  }
+  .meaning-bn + .bn-kana { font-size: 12px; color: #6a87a8; margin-top: 0; margin-bottom: 6px; }
+  body.no-kana .bn-kana { display: none; }
+  .stats {
+    font-weight: 600;
+    color: #fff8e7;
+    background: #6a1212;
+    padding: 6px 20px;
+    font-size: 14px;
+  }
+  .alpha-index {
+    background: #5a0e0e;
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    justify-content: center;
+  }
+  .alpha-index a {
+    color: #fff8e7;
+    text-decoration: none;
+    padding: 3px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 3px;
+    cursor: pointer;
+    min-width: 22px;
+    text-align: center;
+  }
+  .alpha-index a:hover { background: rgba(255,255,255,.15); }
+  .alpha-index a.empty {
+    color: #b88a8a; cursor: default; pointer-events: none;
+  }
+
+  /* ===== 学習モード: クリックで隠れた要素を表示 ===== */
+  /* 隠す対象を inline-block にして背景色で覆う */
+  .hide-target {
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  /* ベンガル語を隠す: 訳・例文BN・語例BN・注記BN・カナ */
+  body.mode-hide-bn .meaning-bn,
+  body.mode-hide-bn .bn-line,
+  body.mode-hide-bn .note-bn,
+  body.mode-hide-bn .bn-kana {
+    background: #888;
+    color: transparent !important;
+    text-shadow: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  body.mode-hide-bn .meaning-bn *,
+  body.mode-hide-bn .bn-line *,
+  body.mode-hide-bn .note-bn *,
+  body.mode-hide-bn .bn-kana * { color: transparent !important; }
+  body.mode-hide-bn .meaning-bn.revealed,
+  body.mode-hide-bn .bn-line.revealed,
+  body.mode-hide-bn .note-bn.revealed,
+  body.mode-hide-bn .bn-kana.revealed {
+    background: #fff3b0; color: inherit !important;
+  }
+  body.mode-hide-bn .meaning-bn.revealed *,
+  body.mode-hide-bn .bn-line.revealed *,
+  body.mode-hide-bn .note-bn.revealed *,
+  body.mode-hide-bn .bn-kana.revealed * { color: inherit !important; }
+
+  /* 日本語を隠す: 見出し漢字/かな・例文JP・語例JP・ローマ字・注記JP */
+  body.mode-hide-jp .entry-head .kanji,
+  body.mode-hide-jp .entry-head .kana,
+  body.mode-hide-jp .example .ja,
+  body.mode-hide-jp .example .romaji-line,
+  body.mode-hide-jp .phrase .ja,
+  body.mode-hide-jp .phrase .romaji-line,
+  body.mode-hide-jp .note > div:not(.note-bn),
+  body.mode-hide-jp .context-ja {
+    background: #888;
+    color: transparent !important;
+    cursor: pointer;
+    user-select: none;
+  }
+  body.mode-hide-jp .entry-head .kanji *,
+  body.mode-hide-jp .entry-head .kana *,
+  body.mode-hide-jp .example .ja *,
+  body.mode-hide-jp .example .romaji-line *,
+  body.mode-hide-jp .phrase .ja *,
+  body.mode-hide-jp .phrase .romaji-line *,
+  body.mode-hide-jp .note > div:not(.note-bn) *,
+  body.mode-hide-jp .context-ja * { color: transparent !important; }
+  body.mode-hide-jp .revealed,
+  body.mode-hide-jp .revealed * { background: #fff3b0 !important; color: inherit !important; }
+
+  /* ===== 単語穴埋めモード ===== */
+  /* 通常時: 対象語をうっすら下線で示す(学習対象であることを明示) */
+  .cloze-bn { border-bottom: 1.5px dotted #c8b370; }
+  .cloze-jp { border-bottom: 1.5px dotted #8aa; }
+  body.mode-cloze-bn .cloze-bn,
+  body.mode-cloze-jp .cloze-jp {
+    display: inline-block;
+    background: #fff;
+    border: 1.5px dashed #a86;
+    border-radius: 4px;
+    padding: 0 8px;
+    cursor: pointer;
+    color: transparent;
+    font-size: 0;
+    vertical-align: middle;
+    line-height: 1;
+    min-height: 1.4em;
+    min-width: 50px;
+    margin: 0 2px;
+  }
+  body.mode-cloze-bn .cloze-bn::before,
+  body.mode-cloze-jp .cloze-jp::before {
+    content: '？';
+    color: #b87;
+    font-size: 13px;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+  body.mode-cloze-bn .cloze-bn.revealed,
+  body.mode-cloze-jp .cloze-jp.revealed {
+    color: inherit;
+    font-size: inherit;
+    background: #ffe9a0;
+    border: none;
+    padding: 0 3px;
+    border-radius: 2px;
+    margin: 0;
+    line-height: inherit;
+    min-width: 0;
+  }
+  body.mode-cloze-bn .cloze-bn.revealed::before,
+  body.mode-cloze-jp .cloze-jp.revealed::before { content: ''; }
+
+  /* 学習進捗マーク */
+  .progress-mark {
+    display: inline-block;
+    margin-left: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.4;
+  }
+  .progress-mark:hover { opacity: 1; }
+  .progress-mark.learned { opacity: 1; color: #2d8a3e; }
+  body.show-learned-only .entry:not(.is-learned) { display: none; }
+  body.hide-learned .entry.is-learned { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>基礎日本語学習辞典 <span style="opacity:.7;font-weight:400">/ জাপানী-বাংলা প্রয়োগ অভিধান</span></h1>
+  <div class="sub">© The Japan Foundation 1988 — 個人学習用</div>
+  <div class="mode-toggle">
+    <button id="mode-dict" class="mode-btn active">📖 辞書</button>
+    <button id="mode-index" class="mode-btn">📑 語例索引</button>
+  </div>
+  <div class="search">
+    <input id="q" type="search" placeholder="ローマ字 / かな / 漢字 / বাংলা で検索..." autofocus />
+    <select id="filter">
+      <option value="">全品詞</option>
+      <option value="名">名詞</option>
+      <option value="代">代名詞</option>
+      <option value="動I">動詞I(五段)</option>
+      <option value="動II">動詞II(一段)</option>
+      <option value="動III">動詞III(変格)</option>
+      <option value="形">形容詞</option>
+      <option value="形動">形容動詞</option>
+      <option value="副">副詞</option>
+      <option value="連体">連体詞</option>
+      <option value="接">接続詞</option>
+      <option value="感">感動詞</option>
+      <option value="助動">助動詞</option>
+      <option value="助">助詞</option>
+      <option value="頭">接頭語</option>
+      <option value="尾">接尾語</option>
+      <option value="連">連語</option>
+    </select>
+    <button id="clear">クリア</button>
+    <select id="study-mode" title="学習モード(隠した部分はクリックで表示)">
+      <option value="">学習: 全表示</option>
+      <option value="cloze-bn">BN単語穴埋め</option>
+      <option value="cloze-jp">JP見出し穴埋め</option>
+      <option value="hide-bn">BN全体を隠す</option>
+      <option value="hide-jp">JP全体を隠す</option>
+    </select>
+    <select id="progress-filter" title="習得状況で絞込み">
+      <option value="">習得: 全て</option>
+      <option value="show-learned-only">習得済みのみ</option>
+      <option value="hide-learned">未習得のみ</option>
+    </select>
+    <button id="shuffle" class="help-btn" title="表示順をシャッフル">🔀</button>
+    <select id="quiz-launch" title="ランダム10問テスト">
+      <option value="">🎲 10問テスト</option>
+      <option value="jp-to-bn">JP→BN を当てる</option>
+      <option value="bn-to-jp">BN→JP を当てる</option>
+    </select>
+    <button id="kana-toggle" class="help-btn" title="ベンガル語のカナ発音表示を切替">かな ON</button>
+    <button id="help" class="help-btn">凡例</button>
+  </div>
+  <div class="stats" id="stats" style="margin:10px -20px 0"></div>
+  <div class="alpha-index" id="alpha-index" style="margin:0 -20px -14px"></div>
+</header>
+
+<div class="modal-bg" id="quiz-modal">
+  <div class="modal" style="max-width:640px">
+    <button class="modal-close" id="quiz-close">×</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:2px solid var(--accent);padding-bottom:6px">
+      <strong id="quiz-progress" style="color:var(--accent);font-size:16px">問題 1 / 10</strong>
+      <span id="quiz-score" style="font-size:13px;color:#666"></span>
+    </div>
+    <div id="quiz-question" style="font-size:18px;line-height:1.7;margin:20px 0;text-align:center;min-height:120px"></div>
+    <div id="quiz-answer" style="font-size:17px;line-height:1.7;margin:20px 0;text-align:center;background:#fff3b0;padding:16px;border-radius:6px;display:none"></div>
+    <div id="quiz-controls" style="text-align:center;margin-top:20px">
+      <button id="quiz-reveal" class="help-btn" style="font-size:16px;padding:10px 30px;background:var(--accent);color:#fff8e7">答えを見る</button>
+      <button id="quiz-correct" class="help-btn" style="display:none;font-size:15px;padding:10px 20px;background:#2d8a3e;color:#fff">○ 正解</button>
+      <button id="quiz-incorrect" class="help-btn" style="display:none;font-size:15px;padding:10px 20px;background:#aa3333;color:#fff;margin-left:8px">✗ 不正解</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">×</button>
+    <h2>凡例(記号・略語)</h2>
+    <p style="font-size:13px;color:#666;margin:4px 0 12px">原本 pp. vi–xxii の凡例を要約。個人学習用リファレンス。</p>
+
+    <h3>用例・例文の記号</h3>
+    <table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+      <tr><td class="symbol">¶</td><td>文例(完全な文)</td></tr>
+      <tr><td class="symbol">「 」</td><td>会話文の文例</td></tr>
+      <tr><td class="symbol">(なし)</td><td>語例(連語・コロケーション)。本ビューアでは薄黄の小さな枠</td></tr>
+      <tr><td class="symbol">•</td><td>ベンガル語訳側の語例</td></tr>
+      <tr><td>ゴチック体</td><td>用例中の見出し語(日本語)</td></tr>
+      <tr><td><i>italic</i></td><td>用例中の見出し語(ローマ字)</td></tr>
+    </tbody></table>
+
+    <h3>意味分類・注記</h3>
+    <table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+      <tr><td class="symbol">① ② ③</td><td>意味分類(普通によく使われる順)</td></tr>
+      <tr><td class="symbol">[ … ]</td><td>各意味分類の文脈・用法説明</td></tr>
+      <tr><td class="symbol">※</td><td>見出し語全体の用法注記</td></tr>
+      <tr><td class="symbol">＊</td><td>意味分類の各項の用法注記</td></tr>
+    </tbody></table>
+
+    <h3>参照・対義</h3>
+    <table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+      <tr><td class="symbol">⇔</td><td>見出し語全体の反対語</td></tr>
+      <tr><td class="symbol">↔</td><td>意味分類各項の反対語</td></tr>
+      <tr><td class="symbol">⇨</td><td>見出し語全体の参照語</td></tr>
+      <tr><td class="symbol">→</td><td>意味分類各項の参照語</td></tr>
+      <tr><td class="symbol">☞</td><td>他の見出し語を参照</td></tr>
+    </tbody></table>
+
+    <h3>品詞略号</h3>
+    <table><thead><tr><th>略号</th><th>品詞</th><th>注</th></tr></thead><tbody>
+      <tr><td class="symbol">〔名〕</td><td>名詞</td><td></td></tr>
+      <tr><td class="symbol">〔代〕</td><td>代名詞</td><td></td></tr>
+      <tr><td class="symbol">〔動I〕</td><td>I型動詞</td><td>五段活用 (a, i, u, e, o)</td></tr>
+      <tr><td class="symbol">〔動II〕</td><td>II型動詞</td><td>上一段・下一段</td></tr>
+      <tr><td class="symbol">〔動III〕</td><td>III型動詞</td><td>カ変(来る)・サ変(する)</td></tr>
+      <tr><td class="symbol">〔形〕</td><td>形容詞</td><td>i-adjective、見出し形は語幹</td></tr>
+      <tr><td class="symbol">〔形動〕</td><td>形容動詞</td><td>na-adjective</td></tr>
+      <tr><td class="symbol">〔副〕</td><td>副詞</td><td></td></tr>
+      <tr><td class="symbol">〔連体〕</td><td>連体詞</td><td></td></tr>
+      <tr><td class="symbol">〔接〕</td><td>接続詞</td><td></td></tr>
+      <tr><td class="symbol">〔感〕</td><td>感動詞</td><td></td></tr>
+      <tr><td class="symbol">〔助動〕</td><td>助動詞</td><td></td></tr>
+      <tr><td class="symbol">〔助〕</td><td>助詞</td><td></td></tr>
+      <tr><td class="symbol">〔頭〕</td><td>接頭語</td><td>例: dai-(第-)</td></tr>
+      <tr><td class="symbol">〔尾〕</td><td>接尾語</td><td>例: -bu(-部)</td></tr>
+      <tr><td class="symbol">〔連〕</td><td>連語</td><td>例: (~te) ageru</td></tr>
+    </tbody></table>
+
+    <h3>ベンガル語訳側の区切り記号</h3>
+    <table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+      <tr><td class="symbol">,</td><td>訳語間の意味の相違が小さい</td></tr>
+      <tr><td class="symbol">;</td><td>訳語間の意味の相違が大きい</td></tr>
+      <tr><td class="symbol">/</td><td>並列(イスラム教徒内で使われる語を左、共通語を右)</td></tr>
+      <tr><td class="symbol">( )</td><td>説明・補足</td></tr>
+      <tr><td class="symbol">†</td><td>訳注</td></tr>
+    </tbody></table>
+
+    <h3>ベンガル語訳側の注記略号</h3>
+    <table><thead><tr><th>略号</th><th>意味</th></tr></thead><tbody>
+      <tr><td class="symbol">(rM)</td><td>イスラム教徒の間で主に使われる訳語 (religious — Muslim)</td></tr>
+      <tr><td class="symbol">(f)</td><td>訳語が女性形</td></tr>
+      <tr><td class="symbol">〔F〕</td><td>親族名称で父方</td></tr>
+      <tr><td class="symbol">〔M〕</td><td>親族名称で母方</td></tr>
+      <tr><td class="symbol">〔B〕</td><td>親族名称で兄弟方</td></tr>
+      <tr><td class="symbol">〔S〕</td><td>親族名称で姉妹方</td></tr>
+      <tr><td class="symbol">〔বি〕</td><td>訳語が名詞</td></tr>
+      <tr><td class="symbol">〔ক্রি〕</td><td>訳語が動詞</td></tr>
+      <tr><td class="symbol">〔ণ〕</td><td>訳語が形容詞</td></tr>
+      <tr><td class="symbol">〔ক্রি-ণ〕</td><td>訳語が副詞</td></tr>
+      <tr><td class="symbol">〔সম〕</td><td>訳語が連語に相当</td></tr>
+      <tr><td class="symbol">〔অ〕</td><td>訳語が不変化詞(অব্যয়)</td></tr>
+    </tbody></table>
+
+    <h3>ベンガル語カナ発音表記(本ビューア独自・JICA教科書準拠)</h3>
+    <p style="font-size:13px;color:#666;margin:4px 0 8px">JICA「ベンガル語テキスト(2024.01)」の音価対応をベースに自動カナ変換。日本語に区別がない音(有気/無気、歯音/そり舌)は同一カナで表記。<b>あくまで近似表記</b>で、特に語末母音の脱落・保持は語彙ごとに例外あり。</p>
+
+    <h4 style="margin:8px 0 4px;color:#444;font-size:13px">独立母音</h4>
+    <table><thead><tr><th>文字</th><th>音価</th><th>カナ</th><th>文字</th><th>音価</th><th>カナ</th></tr></thead><tbody>
+      <tr><td class="symbol">অ</td><td>ɔ/o</td><td>オ</td><td class="symbol">এ</td><td>e/æ</td><td>エ</td></tr>
+      <tr><td class="symbol">আ</td><td>ā</td><td>アー</td><td class="symbol">ঐ</td><td>oi</td><td>オイ</td></tr>
+      <tr><td class="symbol">ই</td><td>i</td><td>イ</td><td class="symbol">ও</td><td>o</td><td>オ</td></tr>
+      <tr><td class="symbol">ঈ</td><td>ī</td><td>イー</td><td class="symbol">ঔ</td><td>ou</td><td>オウ</td></tr>
+      <tr><td class="symbol">উ</td><td>u</td><td>ウ</td><td class="symbol">ঋ</td><td>ri</td><td>リ</td></tr>
+      <tr><td class="symbol">ঊ</td><td>ū</td><td>ウー</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+
+    <h4 style="margin:8px 0 4px;color:#444;font-size:13px">子音字(単独=暗黙のɔ付き)</h4>
+    <table><thead><tr><th>無声無気</th><th>無声有気</th><th>有声無気</th><th>有声有気</th><th>鼻子音</th></tr></thead><tbody>
+      <tr><td class="symbol">ক コ</td><td class="symbol">খ コ</td><td class="symbol">গ ゴ</td><td class="symbol">ঘ ゴ</td><td class="symbol">ঙ ンゴ</td></tr>
+      <tr><td class="symbol">চ チョ</td><td class="symbol">ছ チョ</td><td class="symbol">জ ジョ</td><td class="symbol">ঝ ジョ</td><td class="symbol">ঞ ニョ</td></tr>
+      <tr><td class="symbol">ট ト</td><td class="symbol">ঠ ト</td><td class="symbol">ড ド</td><td class="symbol">ঢ ド</td><td class="symbol">ণ ノ</td></tr>
+      <tr><td class="symbol">ত ト</td><td class="symbol">থ ト</td><td class="symbol">দ ド</td><td class="symbol">ধ ド</td><td class="symbol">ন ノ</td></tr>
+      <tr><td class="symbol">প ポ</td><td class="symbol">ফ ポ</td><td class="symbol">ব ボ</td><td class="symbol">ভ ボ</td><td class="symbol">ম モ</td></tr>
+    </tbody></table>
+    <table><thead><tr><th colspan="7">その他の子音</th></tr></thead><tbody>
+      <tr><td class="symbol">য ジョ</td><td class="symbol">র ロ</td><td class="symbol">ল ロ</td><td class="symbol">শ ショ</td><td class="symbol">ষ ショ</td><td class="symbol">স ショ</td><td class="symbol">হ ホ</td></tr>
+      <tr><td class="symbol">ড় ロ</td><td class="symbol">ঢ় ロ</td><td class="symbol">য় ヨ/(黙)</td><td colspan="4" style="text-align:left;color:#666">য়は語中・語末では基本的に黙音(直前母音の延長)</td></tr>
+    </tbody></table>
+
+    <h4 style="margin:8px 0 4px;color:#444;font-size:13px">子音 + 母音記号(কの例)</h4>
+    <table><thead><tr><th>記号</th><th>音価</th><th>カナ</th><th>記号</th><th>音価</th><th>カナ</th></tr></thead><tbody>
+      <tr><td class="symbol">ক</td><td>kɔ</td><td>コ</td><td class="symbol">কে</td><td>ke</td><td>ケ</td></tr>
+      <tr><td class="symbol">কা</td><td>kā</td><td>カー</td><td class="symbol">কৈ</td><td>koi</td><td>コイ</td></tr>
+      <tr><td class="symbol">কি</td><td>ki</td><td>キ</td><td class="symbol">কো</td><td>ko</td><td>コ</td></tr>
+      <tr><td class="symbol">কী</td><td>kī</td><td>キー</td><td class="symbol">কৌ</td><td>kou</td><td>コウ</td></tr>
+      <tr><td class="symbol">কু</td><td>ku</td><td>ク</td><td class="symbol">কৃ</td><td>kri</td><td>クリ</td></tr>
+      <tr><td class="symbol">কূ</td><td>kū</td><td>クー</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+
+    <h4 style="margin:8px 0 4px;color:#444;font-size:13px">特殊記号</h4>
+    <table><thead><tr><th>記号</th><th>意味</th><th>カナ処理</th></tr></thead><tbody>
+      <tr><td class="symbol">ং</td><td>オヌッショル(鼻子音)</td><td>ン</td></tr>
+      <tr><td class="symbol">ঃ</td><td>ビショルゴ(直後子音の促音化)</td><td>ッ</td></tr>
+      <tr><td class="symbol">ঁ</td><td>チョンドロビンドゥ(鼻音化)</td><td>ン</td></tr>
+      <tr><td class="symbol">্</td><td>ホシュント(子音連結記号)</td><td>連結処理(下記)</td></tr>
+    </tbody></table>
+
+    <h4 style="margin:8px 0 4px;color:#444;font-size:13px">語末・連結の処理規則</h4>
+    <ul style="font-size:13px;line-height:1.7">
+      <li><b>語頭</b>の暗黙のɔ → オ列(コ・ゴなど)で発音</li>
+      <li><b>語末</b>の暗黙のɔ → 原則 <b>脱落</b>(এক → エク)</li>
+      <li><b>例外</b>: 語末 হ は常に ホ(দেহ → デホ)。ত も語末で母音保持することあり(কত → コト ※自動では「コト」にならない、要オーバライド)</li>
+      <li><b>鼻子音 + 子音</b> → 鼻子音は ン に簡略化(ম্প → ンプ、ন্ত → ント)</li>
+      <li><b>同子音重複</b>(kk/tt/pp等) → ッ + 後続子音(促音化)</li>
+      <li><b>র</b> 連結 → ル として表示(brɔ → ブロ ではなくブル化)</li>
+    </ul>
+    <p style="font-size:12px;color:#999">※ 完全自動変換のため、特に固有名詞や慣用語で実発音と異なる場合があります。違和感がある語は <code>data/entries.js</code> で個別に <code>bnKana</code> 上書きフィールドを追加することで修正可能(未実装、要望があれば対応します)。</p>
+
+    <h3>表記の基準</h3>
+    <ul style="font-size:13px;line-height:1.7">
+      <li>漢字: 内閣告示 当用漢字表・同音訓表・同字体表</li>
+      <li>仮名遣い: 現代かなづかい / 送り仮名: 内閣告示「送り仮名の付け方」</li>
+      <li>ローマ字: 内閣告示「ローマ字のつづり方」第2表(訓令式)</li>
+      <li>数詞: 見出し語=漢数字、本文=算用数字</li>
+      <li>形容詞の見出しは <b>語幹</b>(終止形ではない)</li>
+      <li>動詞の見出しは <b>終止形</b></li>
+      <li>同音異義語: 漢字表記が先、仮名表記が後</li>
+      <li>同音で常用漢字が異なる場合は別見出し</li>
+    </ul>
+
+    <h3>ベンガル語表記の基準</h3>
+    <ul style="font-size:13px;line-height:1.7">
+      <li>主にバングラデシュ標準ベンガル語、インド西ベンガル州の語彙も可能な限り収録</li>
+      <li>綴り: カルカッタ大学制定「綴り字の規則」(1937年5月版)を目安</li>
+      <li>日本の地名・文物は日本語発音に近い綴り、イタリック表記(人名と「-さん」は除く)</li>
+      <li>動詞補助には <code>করা</code> をイタリックで使用</li>
+    </ul>
+  </div>
+</div>
+
+<main>
+  <div id="list"></div>
+</main>
+
+<script src="bengali-kana.js"></script>
+<script src="../data/entries.js"></script>
+<script src="../data/goirei.js"></script>
+
+<script>
+const POS_NAME = {
+  "名":"名詞", "動I":"動詞I(五段)", "動II":"動詞II(一段)",
+  "形":"形容詞", "副":"副詞", "感":"感動詞", "代":"代名詞"
+};
+
+let ENTRIES = [];
+let GOIREI = [];
+let MODE = 'dict';   // 'dict' | 'index'
+let SHUFFLED = false;
+const q = document.getElementById('q');
+const filter = document.getElementById('filter');
+const list = document.getElementById('list');
+const stats = document.getElementById('stats');
+const alphaIndex = document.getElementById('alpha-index');
+const modeDictBtn = document.getElementById('mode-dict');
+const modeIndexBtn = document.getElementById('mode-index');
+
+// 習得済みエントリ(localStorageに永続化)
+const LEARNED_SET = new Set(JSON.parse(localStorage.getItem('learnedIds') || '[]'));
+function saveLearned() {
+  localStorage.setItem('learnedIds', JSON.stringify([...LEARNED_SET]));
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function highlight(s, term) {
+  if (!term) return escapeHtml(s);
+  const esc = escapeHtml(s);
+  const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return esc.replace(re, '<mark>$1</mark>');
+}
+
+// (rM), (f), 〔F〕〔M〕〔B〕〔S〕〔বি〕〔ক্রি〕〔ণ〕などをツールチップ付きspanに置換
+const ANNOTATIONS = {
+  '(rM)':    { cls: 'annot-rm',  title: 'イスラム教徒の間で主に使われる訳語' },
+  '(f)':     { cls: 'annot-f',   title: '訳語が女性形' },
+  '〔F〕':    { cls: 'annot-kin', title: '親族名称で父方' },
+  '〔M〕':    { cls: 'annot-kin', title: '親族名称で母方' },
+  '〔B〕':    { cls: 'annot-kin', title: '親族名称で兄弟方' },
+  '〔S〕':    { cls: 'annot-kin', title: '親族名称で姉妹方' },
+  '〔বি〕':   { cls: 'annot-kin', title: '訳語が名詞' },
+  '〔ক্রি〕': { cls: 'annot-kin', title: '訳語が動詞' },
+  '〔ণ〕':    { cls: 'annot-kin', title: '訳語が形容詞' },
+  '〔ক্রি-ণ〕':{ cls: 'annot-kin', title: '訳語が副詞' },
+  '〔সম〕':   { cls: 'annot-kin', title: '訳語が連語に相当' },
+  '〔অ〕':    { cls: 'annot-kin', title: '訳語が不変化詞(অব্যয়)' }
+};
+
+function annotateBn(html) {
+  let out = html;
+  for (const [mark, info] of Object.entries(ANNOTATIONS)) {
+    const escMark = mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(escapeHtml(mark).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+    out = out.replace(re, `<span class="${info.cls}" title="${info.title}">${escapeHtml(mark)}</span>`);
+  }
+  return out;
+}
+
+function renderBn(s, term) {
+  return annotateBn(highlight(s, term));
+}
+
+// === 穴埋め用ヘルパー ===
+// bengaliMeaning から候補となる単語(2文字以上、Bengali文字を含む)を抽出
+function extractBnTargets(meaning) {
+  if (!meaning) return [];
+  // ,;()／／。।、 とスペース、注記記号で分割
+  const tokens = meaning.split(/[,;\/／()（）।。、\s]+/);
+  const words = tokens
+    .map(w => w.replace(/[(rM)(f)\[\]〔〕]/g, '').trim())
+    .filter(w => w.length >= 2 && /[ঀ-৿]/.test(w));
+  return [...new Set(words)].sort((a, b) => b.length - a.length);
+}
+
+// 日本語の見出しから穴埋め対象を取得
+function extractJpTargets(e) {
+  const targets = [];
+  if (e.kanji) {
+    targets.push(e.kanji);
+    // 動詞・形容詞: 漢字部分のみ(活用形に対応)
+    const kanjiOnly = e.kanji.match(/^[一-龯]+/);
+    if (kanjiOnly && kanjiOnly[0] !== e.kanji) {
+      targets.push(kanjiOnly[0]);
+    }
+  }
+  if (e.kana) targets.push(e.kana);
+  if (e.headword) targets.push(e.headword);
+  return [...new Set(targets)].sort((a, b) => b.length - a.length);
+}
+
+// テキスト中の対象語のうち、最長一致の1語だけを穴埋め化
+function clozeFirstMatch(text, targets, className) {
+  if (!text || !targets || !targets.length) return null;
+  // 長い語優先(部分一致を避ける)
+  const sorted = [...targets].sort((a, b) => b.length - a.length);
+  let bestPos = -1, bestWord = null;
+  for (const word of sorted) {
+    if (!word) continue;
+    const p = text.indexOf(word);
+    if (p >= 0) {
+      // 最も早い位置 かつ 最長
+      if (bestPos < 0 || p < bestPos) {
+        bestPos = p;
+        bestWord = word;
+      }
+    }
+  }
+  if (!bestWord) return null;
+  return {
+    before: text.substring(0, bestPos),
+    target: bestWord,
+    after: text.substring(bestPos + bestWord.length),
+    className: className
+  };
+}
+
+// BN例文用: 対象語1か所のみ穴埋め、他は通常表示
+function renderBnWithCloze(text, targets, term) {
+  const match = clozeFirstMatch(text, targets, 'cloze-bn');
+  if (!match) {
+    return annotateBn(highlight(text || '', term));
+  }
+  return annotateBn(highlight(match.before, term)) +
+    `<span class="cloze-bn">${escapeHtml(match.target)}</span>` +
+    annotateBn(highlight(match.after, term));
+}
+
+// JP例文用: 対象語1か所のみ穴埋め
+function renderJpWithCloze(text, targets, term) {
+  const match = clozeFirstMatch(text, targets, 'cloze-jp');
+  if (!match) {
+    return highlight(text || '', term);
+  }
+  return highlight(match.before, term) +
+    `<span class="cloze-jp">${escapeHtml(match.target)}</span>` +
+    highlight(match.after, term);
+}
+
+// カナ振り。手入力カナがあれば優先、なければ自動変換にフォールバック。
+function kanaFor(s, manual) {
+  if (manual) return `<span class="bn-kana">${escapeHtml(manual)}</span>`;
+  if (!s || typeof window.bnToKana !== 'function') return '';
+  const k = window.bnToKana(s);
+  if (!k || k === s) return '';
+  return `<span class="bn-kana" style="color:#a8a8a8" title="自動変換(JICA表準拠)">${escapeHtml(k)}</span>`;
+}
+
+function matchEntry(e, term) {
+  if (!term) return true;
+  const t = term.toLowerCase();
+  const haystack = [
+    e.headword, e.kana, e.kanji,
+    ...e.senses.flatMap(s => [
+      s.bengaliMeaning, s.contextJa, s.noteJa, s.noteBn,
+      ...s.phrases.flatMap(p => [p.ja, p.romaji, p.bn]),
+      ...s.examples.flatMap(x => [x.ja, x.romaji, x.bn])
+    ])
+  ].join(' ').toLowerCase();
+  return haystack.includes(t);
+}
+
+function render() {
+  if (MODE === 'index') return renderIndex();
+  const term = q.value.trim();
+  const posFilter = filter.value;
+  let matched = ENTRIES.filter(e =>
+    (!posFilter || e.pos === posFilter) && matchEntry(e, term)
+  );
+  if (SHUFFLED) {
+    matched = [...matched].sort(() => Math.random() - 0.5);
+  }
+  stats.textContent = `${matched.length} / ${ENTRIES.length} 件表示中`;
+  if (!matched.length) {
+    list.innerHTML = '<div class="empty">該当なし</div>';
+    return;
+  }
+  // 各エントリを個別 try で囲み、1件失敗しても他を描画
+  const html = [];
+  const errors = [];
+  for (const e of matched) {
+    try {
+      html.push(renderEntry(e, term));
+    } catch (err) {
+      errors.push({ id: e.id, headword: e.headword, error: err.message });
+      html.push(`<div class="entry" style="border:2px solid red;padding:8px"><b>${escapeHtml(e.headword)}</b> の描画エラー: ${escapeHtml(err.message)}</div>`);
+    }
+  }
+  list.innerHTML = html.join('');
+  if (errors.length) {
+    console.error('Render errors:', errors);
+    stats.textContent += ` (描画エラー ${errors.length}件)`;
+  }
+}
+
+function renderEntry(e, term) {
+  const confClass = e.confidence === 'medium' ? 'confidence-medium' :
+                     e.confidence === 'low' ? 'confidence-low' : '';
+  const learned = LEARNED_SET.has(e.id);
+  return `
+    <div class="entry${learned ? ' is-learned' : ''}" id="entry-${e.id}" data-entry-id="${e.id}">
+      <div class="entry-head">
+        <span class="romaji ${confClass}">${highlight(e.headword, term)}</span>
+        ${e.kanji ? `<span class="kanji">${highlight(e.kanji, term)}</span>` : ''}
+        <span class="kana">${highlight(e.kana, term)}</span>
+        <span class="pos" title="${POS_NAME[e.pos] || ''}">${e.pos}</span>
+        <span class="progress-mark${learned ? ' learned' : ''}" data-mark-id="${e.id}" title="習得済みに切替">${learned ? '★' : '☆'}</span>
+        <span class="page">p.${e.page}</span>
+      </div>
+      ${e.senses.map(s => renderSense(s, term, e)).join('')}
+      ${(e.antonym || e.seeAlso.length) ? `
+        <div class="refs">
+          ${e.antonym ? `<span>⇔ <a onclick="jumpTo('${e.antonym}')">${e.antonym}</a></span>` : ''}
+          ${e.seeAlso.length ? `<span>⇒ ${e.seeAlso.map(r => `<a onclick="jumpTo('${r}')">${r}</a>`).join(' ')}</span>` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderSense(s, term, e) {
+  const bnTargets = extractBnTargets(s.bengaliMeaning || '');
+  const jpTargets = e ? extractJpTargets(e) : [];
+  // 訳語フィールド全体を1つの穴埋めとして扱う(クリックで一気に表示)
+  const meaningCloze = `<span class="cloze-bn">${renderBn(s.bengaliMeaning, term)}</span>`;
+  return `
+    <div class="sense">
+      ${s.number ? `<span class="sense-num">${s.number}</span>` : ''}
+      ${s.contextJa ? `<span class="context-ja">[${highlight(s.contextJa, term)}]</span>` : ''}
+      <div class="meaning-bn">${meaningCloze}</div>
+      ${kanaFor(s.bengaliMeaning, s.bnKana)}
+      ${s.phrases.map(p => `
+        <div class="phrase">
+          <div class="ja">${renderJpWithCloze(p.ja, jpTargets, term)} <span class="romaji-line">(${renderJpWithCloze(p.romaji, [e.headword], term)})</span></div>
+          <div class="bn-line">${renderBnWithCloze(p.bn, bnTargets, term)}${kanaFor(p.bn, p.bnKana)}</div>
+        </div>
+      `).join('')}
+      ${s.examples.map(x => `
+        <div class="example">
+          <div class="ja">¶ ${renderJpWithCloze(x.ja, jpTargets, term)}</div>
+          <div class="romaji-line">${renderJpWithCloze(x.romaji, [e.headword], term)}</div>
+          <div class="bn-line">${renderBnWithCloze(x.bn, bnTargets, term)}${kanaFor(x.bn, x.bnKana)}</div>
+        </div>
+      `).join('')}
+      ${s.noteJa ? `
+        <div class="note">
+          <div>※ ${highlight(s.noteJa, term)}</div>
+          ${s.noteBn ? `<div class="note-bn">※ ${renderBn(s.noteBn, term)}${kanaFor(s.noteBn, s.bnNoteKana)}</div>` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ===== 語例索引モード =====
+function matchIndex(e, t) {
+  if (!t) return true;
+  return (e.romaji + ' ' + e.ja + ' ' + e.bn + ' ' + e.kana).toLowerCase().includes(t);
+}
+
+function renderIndexEntry(e, term) {
+  return `
+    <div class="entry idx-entry">
+      <div class="entry-head">
+        <span class="romaji">${highlight(e.romaji, term)}</span>
+        <span class="kanji">${highlight(e.ja, term)}</span>
+        <span class="page">p.${e.page}</span>
+      </div>
+      <div class="meaning-bn">${renderBn(e.bn, term)}</div>
+      <span class="bn-kana">${escapeHtml(e.kana)}</span>
+    </div>`;
+}
+
+function renderIndex() {
+  const term = q.value.trim();
+  const t = term.toLowerCase();
+  let matched = GOIREI.filter(e => matchIndex(e, t));
+  if (SHUFFLED) matched = [...matched].sort(() => Math.random() - 0.5);
+  stats.textContent = `${matched.length} / ${GOIREI.length} 件表示中(語例索引)`;
+  if (!matched.length) { list.innerHTML = '<div class="empty">該当なし</div>'; return; }
+  const html = [];
+  for (const e of matched) html.push(renderIndexEntry(e, term));
+  list.innerHTML = html.join('');
+}
+
+function setMode(m) {
+  if (m === MODE) return;
+  MODE = m;
+  modeDictBtn.classList.toggle('active', m === 'dict');
+  modeIndexBtn.classList.toggle('active', m === 'index');
+  document.body.classList.toggle('index-mode', m === 'index');
+  q.value = '';
+  q.placeholder = (m === 'index')
+    ? 'ローマ字 / 日本語 / বাংলা で語例を検索...'
+    : 'ローマ字 / かな / 漢字 / বাংলা で検索...';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function jumpTo(id) {
+  q.value = id;
+  render();
+  const el = document.getElementById('entry-' + id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ABCD 索引バーを構築
+function buildAlphaIndex() {
+  // 各文字で始まる最初のエントリのIDをマップ
+  const letterMap = {};
+  for (const e of ENTRIES) {
+    // 先頭の英字を取得(()や~や記号は読み飛ばす)
+    const m = (e.headword || '').match(/[a-zA-Z]/);
+    if (!m) continue;
+    const letter = m[0].toUpperCase();
+    if (!letterMap[letter]) letterMap[letter] = e.id;
+  }
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  alphaIndex.innerHTML = letters.map(L => {
+    if (letterMap[L]) {
+      return `<a data-target="${letterMap[L]}">${L}</a>`;
+    } else {
+      return `<a class="empty">${L}</a>`;
+    }
+  }).join('');
+  // クリック処理(検索をクリアして該当先頭エントリへスクロール)
+  alphaIndex.querySelectorAll('a[data-target]').forEach(a => {
+    a.addEventListener('click', () => {
+      if (q.value || filter.value) {
+        q.value = '';
+        filter.value = '';
+        render();
+      }
+      requestAnimationFrame(() => {
+        const el = document.getElementById('entry-' + a.dataset.target);
+        if (el) {
+          // sticky ヘッダー分のオフセットを考慮
+          const offset = document.querySelector('header').offsetHeight + 8;
+          window.scrollTo({ top: el.offsetTop - offset, behavior: 'smooth' });
+        }
+      });
+    });
+  });
+}
+
+q.addEventListener('input', render);
+filter.addEventListener('change', render);
+modeDictBtn.addEventListener('click', () => setMode('dict'));
+modeIndexBtn.addEventListener('click', () => setMode('index'));
+document.getElementById('clear').addEventListener('click', () => {
+  q.value = ''; filter.value = ''; render(); q.focus();
+});
+
+// 凡例モーダル
+const modalBg = document.getElementById('modal-bg');
+document.getElementById('help').addEventListener('click', () => modalBg.classList.add('open'));
+document.getElementById('modal-close').addEventListener('click', () => modalBg.classList.remove('open'));
+modalBg.addEventListener('click', e => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') modalBg.classList.remove('open'); });
+
+// === 学習モード ===
+const studyMode = document.getElementById('study-mode');
+function applyStudyMode() {
+  const val = localStorage.getItem('studyMode') || '';
+  studyMode.value = val;
+  document.body.classList.remove('mode-hide-bn', 'mode-hide-jp', 'mode-cloze-bn', 'mode-cloze-jp');
+  if (val) document.body.classList.add('mode-' + val);
+}
+studyMode.addEventListener('change', () => {
+  localStorage.setItem('studyMode', studyMode.value);
+  applyStudyMode();
+});
+applyStudyMode();
+
+// === 習得状況フィルタ ===
+const progressFilter = document.getElementById('progress-filter');
+function applyProgressFilter() {
+  const val = localStorage.getItem('progressFilter') || '';
+  progressFilter.value = val;
+  document.body.classList.remove('show-learned-only', 'hide-learned');
+  if (val) document.body.classList.add(val);
+}
+progressFilter.addEventListener('change', () => {
+  localStorage.setItem('progressFilter', progressFilter.value);
+  applyProgressFilter();
+});
+applyProgressFilter();
+
+// === シャッフル ===
+document.getElementById('shuffle').addEventListener('click', () => {
+  SHUFFLED = !SHUFFLED;
+  document.getElementById('shuffle').textContent = SHUFFLED ? '🔁' : '🔀';
+  render();
+});
+
+// === 10問テスト ===
+let QUIZ = { items: [], cursor: 0, results: [], direction: 'jp-to-bn' };
+const quizModal = document.getElementById('quiz-modal');
+const quizLaunch = document.getElementById('quiz-launch');
+
+function pickRandomEntries(n) {
+  const pool = ENTRIES.filter(e =>
+    e.senses && e.senses.some(s => s.bengaliMeaning && s.bengaliMeaning.length >= 2 && s.bengaliMeaning !== '(未入力)')
+  );
+  return [...pool].sort(() => Math.random() - 0.5).slice(0, n);
+}
+
+function startQuiz(direction) {
+  QUIZ.direction = direction;
+  QUIZ.items = pickRandomEntries(10);
+  QUIZ.cursor = 0;
+  QUIZ.results = [];
+  if (QUIZ.items.length === 0) {
+    alert('出題できるエントリがありません');
+    return;
+  }
+  quizModal.classList.add('open');
+  renderQuizQuestion();
+}
+
+function pickFirstSense(e) {
+  return e.senses.find(s => s.bengaliMeaning && s.bengaliMeaning !== '(未入力)') || e.senses[0];
+}
+
+function renderQuizQuestion() {
+  if (QUIZ.cursor >= QUIZ.items.length) {
+    renderQuizResults();
+    return;
+  }
+  const e = QUIZ.items[QUIZ.cursor];
+  const s = pickFirstSense(e);
+  const ex = s.examples && s.examples.find(x => x.ja && x.bn);
+  const isJ2B = QUIZ.direction === 'jp-to-bn';
+
+  let questionHtml, answerHtml;
+  if (isJ2B) {
+    questionHtml = `
+      <div style="font-size:28px;font-weight:700;color:var(--accent);font-style:italic;margin-bottom:6px">${escapeHtml(e.headword)}</div>
+      <div style="font-size:24px">${escapeHtml(e.kanji || e.kana || '')}</div>
+      <div style="font-size:12px;color:#666;margin:6px 0">[${escapeHtml(e.pos)}]</div>
+      ${ex ? `<div style="margin-top:14px;padding:10px;background:#fbf7ec;border-radius:4px;font-size:15px">¶ ${escapeHtml(ex.ja)}<br><small style="color:#666;font-style:italic">${escapeHtml(ex.romaji)}</small></div>` : ''}
+      <div style="margin-top:14px;color:#888;font-size:14px">↓ ベンガル語でなんと言う？</div>
+    `;
+    answerHtml = `
+      <div style="font-size:20px;font-weight:600;color:var(--bn)">${escapeHtml(s.bengaliMeaning)}</div>
+      ${s.bnKana ? `<div style="font-size:14px;color:#6a87a8;margin-top:4px">${escapeHtml(s.bnKana)}</div>` : ''}
+      ${ex && ex.bn ? `<div style="margin-top:10px;font-size:15px">¶ ${escapeHtml(ex.bn)}${ex.bnKana ? `<br><small style="color:#888">${escapeHtml(ex.bnKana)}</small>` : ''}</div>` : ''}
+    `;
+  } else {
+    questionHtml = `
+      <div style="font-size:24px;font-weight:600;color:var(--bn)">${escapeHtml(s.bengaliMeaning)}</div>
+      ${s.bnKana ? `<div style="font-size:14px;color:#6a87a8;margin-top:4px">${escapeHtml(s.bnKana)}</div>` : ''}
+      <div style="font-size:12px;color:#666;margin:6px 0">[${escapeHtml(e.pos)}]</div>
+      ${ex && ex.bn ? `<div style="margin-top:14px;padding:10px;background:#fbf7ec;border-radius:4px;font-size:15px">¶ ${escapeHtml(ex.bn)}</div>` : ''}
+      <div style="margin-top:14px;color:#888;font-size:14px">↓ 日本語でなんと言う？</div>
+    `;
+    answerHtml = `
+      <div style="font-size:28px;font-weight:700;color:var(--accent);font-style:italic">${escapeHtml(e.headword)}</div>
+      <div style="font-size:22px">${escapeHtml(e.kanji || e.kana || '')}</div>
+      ${ex ? `<div style="margin-top:10px;font-size:15px">¶ ${escapeHtml(ex.ja)}<br><small style="color:#666;font-style:italic">${escapeHtml(ex.romaji)}</small></div>` : ''}
+    `;
+  }
+
+  document.getElementById('quiz-progress').textContent = `問題 ${QUIZ.cursor + 1} / ${QUIZ.items.length}`;
+  document.getElementById('quiz-score').textContent =
+    `正解 ${QUIZ.results.filter(r => r).length} / 解答済 ${QUIZ.results.length}`;
+  document.getElementById('quiz-question').innerHTML = questionHtml;
+  document.getElementById('quiz-answer').innerHTML = answerHtml;
+  document.getElementById('quiz-answer').style.display = 'none';
+  document.getElementById('quiz-reveal').style.display = '';
+  document.getElementById('quiz-reveal').textContent = '答えを見る';
+  document.getElementById('quiz-correct').style.display = 'none';
+  document.getElementById('quiz-incorrect').style.display = 'none';
+}
+
+function renderQuizResults() {
+  const correct = QUIZ.results.filter(r => r).length;
+  const total = QUIZ.results.length;
+  const wrong = QUIZ.items.map((e, i) => ({ e, ok: QUIZ.results[i] })).filter(o => !o.ok);
+  const pct = total ? Math.round((correct / total) * 100) : 0;
+  let html = `<div style="font-size:32px;font-weight:700;color:var(--accent)">${correct} / ${total}</div>
+              <div style="font-size:18px;color:#666;margin-top:6px">正答率 ${pct}%</div>`;
+  if (wrong.length) {
+    html += `<div style="margin-top:20px;text-align:left;font-size:14px;background:#fff5f5;padding:14px;border-radius:6px;border-left:4px solid #aa3333">
+      <strong style="color:#aa3333">復習すべき語(${wrong.length}件):</strong><br>`;
+    for (const o of wrong) {
+      const s = pickFirstSense(o.e);
+      html += `<div style="margin-top:6px;padding:4px 0;border-bottom:1px dotted #ddd">
+        <i style="color:var(--accent)">${escapeHtml(o.e.headword)}</i> ${escapeHtml(o.e.kanji || o.e.kana || '')}
+        → <span style="color:var(--bn)">${escapeHtml(s.bengaliMeaning)}</span></div>`;
+    }
+    html += '</div>';
+  }
+  document.getElementById('quiz-progress').textContent = '結果';
+  document.getElementById('quiz-score').textContent = '';
+  document.getElementById('quiz-question').innerHTML = html;
+  document.getElementById('quiz-answer').style.display = 'none';
+  document.getElementById('quiz-correct').style.display = 'none';
+  document.getElementById('quiz-incorrect').style.display = 'none';
+  document.getElementById('quiz-reveal').style.display = '';
+  document.getElementById('quiz-reveal').textContent = 'もう一度 (新しい10問)';
+}
+
+document.getElementById('quiz-reveal').addEventListener('click', () => {
+  if (QUIZ.cursor >= QUIZ.items.length) {
+    // 結果画面: もう一度
+    startQuiz(QUIZ.direction);
+    return;
+  }
+  document.getElementById('quiz-answer').style.display = '';
+  document.getElementById('quiz-reveal').style.display = 'none';
+  document.getElementById('quiz-correct').style.display = '';
+  document.getElementById('quiz-incorrect').style.display = '';
+});
+document.getElementById('quiz-correct').addEventListener('click', () => {
+  QUIZ.results.push(true);
+  QUIZ.cursor++;
+  renderQuizQuestion();
+});
+document.getElementById('quiz-incorrect').addEventListener('click', () => {
+  QUIZ.results.push(false);
+  QUIZ.cursor++;
+  renderQuizQuestion();
+});
+document.getElementById('quiz-close').addEventListener('click', () => quizModal.classList.remove('open'));
+quizModal.addEventListener('click', ev => {
+  if (ev.target === quizModal) quizModal.classList.remove('open');
+});
+
+quizLaunch.addEventListener('change', () => {
+  const dir = quizLaunch.value;
+  quizLaunch.value = ''; // ボタンとして使うためリセット
+  if (dir) startQuiz(dir);
+});
+
+// === 学習関連のクリック処理(隠れた要素を表示・☆/★の切替) ===
+list.addEventListener('click', (e) => {
+  // 進捗マーク
+  const mark = e.target.closest('.progress-mark');
+  if (mark) {
+    const id = mark.dataset.markId;
+    if (LEARNED_SET.has(id)) {
+      LEARNED_SET.delete(id);
+      mark.textContent = '☆';
+      mark.classList.remove('learned');
+      mark.closest('.entry').classList.remove('is-learned');
+    } else {
+      LEARNED_SET.add(id);
+      mark.textContent = '★';
+      mark.classList.add('learned');
+      mark.closest('.entry').classList.add('is-learned');
+    }
+    saveLearned();
+    return;
+  }
+  // 穴埋めモード: 個別の cloze span をクリックで開閉
+  if (document.body.classList.contains('mode-cloze-bn') ||
+      document.body.classList.contains('mode-cloze-jp')) {
+    const cloze = e.target.closest('.cloze-bn, .cloze-jp');
+    if (cloze) {
+      cloze.classList.toggle('revealed');
+      return;
+    }
+  }
+  // 全部隠すモード: ブロック単位でクリックで表示
+  if (document.body.classList.contains('mode-hide-bn') ||
+      document.body.classList.contains('mode-hide-jp')) {
+    const target = e.target.closest(
+      '.meaning-bn, .bn-line, .note-bn, .bn-kana, ' +
+      '.entry-head .kanji, .entry-head .kana, ' +
+      '.example .ja, .example .romaji-line, ' +
+      '.phrase .ja, .phrase .romaji-line, ' +
+      '.note > div, .context-ja'
+    );
+    if (target) target.classList.toggle('revealed');
+  }
+});
+
+// カナ表示トグル(設定はlocalStorageに保存)
+const kanaBtn = document.getElementById('kana-toggle');
+function applyKanaSetting() {
+  const enabled = localStorage.getItem('kanaOn') !== '0';
+  document.body.classList.toggle('no-kana', !enabled);
+  kanaBtn.textContent = enabled ? 'かな ON' : 'かな OFF';
+}
+kanaBtn.addEventListener('click', () => {
+  const enabled = localStorage.getItem('kanaOn') !== '0';
+  localStorage.setItem('kanaOn', enabled ? '0' : '1');
+  applyKanaSetting();
+});
+applyKanaSetting();
+
+// ブラウザのスクロール位置復元を無効化
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+// データ読込みと初回描画
+{
+  if (!window.DICT_DATA) {
+    list.innerHTML = '<div class="empty">データファイル(../data/entries.js)が読み込めません。<br>viewer/index.html と同階層に data/entries.js が存在するか確認してください。</div>';
+    stats.textContent = 'データ未読込み';
+  } else {
+    ENTRIES = window.DICT_DATA.entries;
+    GOIREI = (window.GOIREI_DATA && window.GOIREI_DATA.entries) || [];
+    if (!GOIREI.length) modeIndexBtn.style.display = 'none';
+    else console.log('語例索引データ読込み完了:', GOIREI.length, '件');
+    document.title = window.DICT_DATA.metadata.title;
+    console.log('辞書データ読込み完了:', ENTRIES.length, '件');
+    console.log('先頭5件:', ENTRIES.slice(0,5).map(e=>e.headword).join(', '));
+    console.log('末尾5件:', ENTRIES.slice(-5).map(e=>e.headword).join(', '));
+    try {
+      buildAlphaIndex();
+      render();
+      // 描画後にレイアウト完了を待ってスクロール最上部へ
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+    } catch (e) {
+      console.error('render() 失敗:', e);
+      stats.textContent = 'render失敗: ' + e.message;
+      list.innerHTML = '<div class="empty">描画エラー: ' + escapeHtml(e.message) + '<br>F12コンソールを確認してください</div>';
+    }
+  }
+}
+</script>
+</body>
+</html>
